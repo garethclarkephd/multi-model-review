@@ -14,18 +14,18 @@ Meanwhile, homogeneous multi-agent debate rarely beats self-consistency or votin
 
 ## Motivation
 
-Practitioners often switch model families mid-session and catch bugs or overstated claims the authoring model missed. Yet anecdotal wins do not establish whether cross-model critique beats a fresh-context pass by the same model, which protocol maximises true catches per token, or how to prevent a persuasive critic from introducing new errors ("false flips"). This repository evaluates review workflows under matched, blinded controls instead of debate intuition.
+Practitioners often switch model families mid-session and catch bugs or overstated claims the authoring model missed. Yet anecdotal wins do not establish whether cross-model critique beats a fresh-context pass by the same model, which protocol maximises true catches per token, or how to prevent a persuasive critic from introducing new errors ("false flips"). This repository compares review workflows under matched, blinded controls.
 
 ## Reframed Bet & Kill Bar
 
 Following Phase 1 ([docs/DECISIONS.md](docs/DECISIONS.md)), the study tests **uncorrelated fault discovery paired with evidence-gated verification**, not free-form multi-round debate:
 
 - **Core bet:** A second model family run in a blind, clean context acts as an independent counterexample generator whose critique raises verifiable defect recall—*provided* findings are accepted only when backed by an exact `file:line` contradiction, reproducible counterexample, or runnable check.
-- **Explicit kill bar:** Drop cross-model review for any task category where it fails to beat fresh-context same-model self-review on verifiable defect detection or produces more false flips than true catches.
+- **Kill bar:** Drop cross-model review for any task category where it fails to beat fresh-context same-model self-review on verifiable defect detection or produces more false flips than true catches.
 
 ## Falsification Strategy
 
-Four controls guard against common evaluation traps:
+The study uses four controls:
 
 1. **Directionality control:** Balance artefacts authored by each model family (or run both review directions on a paired subset) to separate cross-family diversity from raw reviewer capability ([Song, 2026](https://arxiv.org/abs/2610.01471); [Xiang et al., 2026](https://arxiv.org/abs/2607.21656)).
 2. **Clean negative controls (25%):** Six of 24 corpus artefacts are audited to zero known defects so false-alarm rates and unnecessary edits are measured directly.
@@ -44,8 +44,8 @@ Four controls guard against common evaluation traps:
 
 ## Current Status
 
-- **Phase 1 — complete:** Twelve arXiv-verified papers logged and graded (see [docs/FINDINGS.md](docs/FINDINGS.md)). Self-preference, sycophancy, and compute-matched parity with voting strongly disfavour ungrounded multi-round debate and motivate the evidence-gated design above.
-- **Phase 2–3 — infrastructure ready, no comparison scores yet:** The blind corpus builder (`scripts/build_corpus.py`), clean negative-control audit, blind staging script, and deterministic `blind_guard` hook are built and tested. **No Phase 3 protocol-vs-protocol metrics are published yet.**
+- **Phase 1 — complete:** Twelve papers reviewed and graded by evidence strength (see [docs/FINDINGS.md](docs/FINDINGS.md)). Self-preference, sycophancy, and compute-matched parity with voting strongly disfavour ungrounded multi-round debate and motivate the evidence-gated design above.
+- **Phase 2–3 — infrastructure ready, no comparison scores yet:** The blind corpus builder (`scripts/build_corpus.py`), clean negative-control audit, blind staging script, and `blind_guard` hook are in place.
 
 ## Next Steps
 
@@ -62,7 +62,7 @@ The literature survey, bibliography, methodology decisions, and corpus-builder s
 
 - [AGENTS.md](AGENTS.md) — Operating rules, citation requirements, and evidence-strength definitions.
 - [docs/FINDINGS.md](docs/FINDINGS.md) — Sourced findings organised by the five research questions.
-- [docs/SOURCES.md](docs/SOURCES.md) — Verified bibliography of papers, write-ups, and tools.
+- [docs/SOURCES.md](docs/SOURCES.md) — Bibliography of papers, write-ups, and tools.
 - [docs/DECISIONS.md](docs/DECISIONS.md) — Scope, methodology, kill bar, and Phase 2–3 experimental controls.
 - `docs/figures/` — Static visual abstract (`visual-abstract.svg`).
 - [scripts/build_corpus.py](scripts/build_corpus.py) — Deterministic builder for the blinded corpus, scoring rubric, and anti-leakage checks.

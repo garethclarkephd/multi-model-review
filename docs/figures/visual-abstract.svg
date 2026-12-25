@@ -58,7 +58,7 @@
   <text x="320" y="404" class="t-sans" font-size="9.5" fill="#18222F">Drop cross-model review if:</text>
   <text x="320" y="420" class="t-mono" font-size="9.2" fill="#B91C1C">• recall ≤ same-model fresh pass</text>
   <text x="320" y="434" class="t-mono" font-size="9.2" fill="#B91C1C">• false flips &gt; true catches</text>
-  <rect x="590" y="92" width="478" height="372" rx="8" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/><text x="604" y="114" class="t-sans" font-size="12" font-weight="700" fill="#18222F">B. Phase 1 evidence (12 arXiv-verified papers)</text><text x="1054" y="114" text-anchor="end" class="t-mono" font-size="10" fill="#596575">24 Dec 2026 audit</text>
+  <rect x="590" y="92" width="478" height="372" rx="8" fill="#FFFFFF" stroke="#D8D6CE" stroke-width="1"/><text x="604" y="114" class="t-sans" font-size="12" font-weight="700" fill="#18222F">B. Phase 1 evidence (12 papers)</text><text x="1054" y="114" text-anchor="end" class="t-mono" font-size="10" fill="#596575">24 Dec 2026 audit</text>
   <rect x="606" y="140" width="4" height="46" rx="2" fill="#B45309"/>
   <text x="618" y="154" class="t-sans" font-size="11" font-weight="700" fill="#18222F">Early multi-agent debate claims</text>
   <text x="1052" y="154" text-anchor="end" class="t-mono" font-size="9" fill="#B45309">motive for Phase 1</text>
